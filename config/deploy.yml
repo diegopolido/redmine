@@ -10,7 +10,7 @@ image: diegopolido/redmine # => ghcr.io/diegopolido/redmine
 
 # The only value to fill in on migration day (also used by the db accessory
 # below through the YAML alias).
-x-vps-ip: &vps_ip "<<IP_DA_VPS>>"
+x-vps-ip: &vps_ip "189.24.22.208"
 
 ssh:
   user: deploy # docker group on the VPS; root has no SSH access
