@@ -16,6 +16,8 @@ servers:
   web:
     hosts:
       - *vps_ip
+    options:
+      memory: 768m # hard limit — the VPS is shared with other apps
 
 proxy:
   ssl: true

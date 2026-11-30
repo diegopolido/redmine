@@ -119,7 +119,8 @@ bin/migration/restore.sh ~/backups/redmine/<data>/redmine.pgdump ~/backups/redmi
 
 Depois de conferir, remova a app e o banco do servidor antigo, a partir de um checkout
 que ainda aponte para o IP antigo:
-`bin/kamal remove` e `bin/kamal accessory remove db`.
+`bin/kamal app remove` e `bin/kamal accessory remove db`. Nunca `bin/kamal remove`: ele
+também tenta remover o kamal-proxy, que é compartilhado com as outras apps.
 
 O caminho backup → restore em outro ambiente faz parte do ensaio local, na etapa E do
 `e2e_local_test.sh`.
@@ -244,12 +245,8 @@ guarda o formato da major antiga. Faça como numa mudança de servidor:
 - O Kamal está fixado em `Gemfile.local` (`~> 2.12.0`, grupo `development`, fora da imagem).
 - **Todas as apps do servidor precisam usar a mesma versão**, porque compartilham um único
   kamal-proxy.
-- Para atualizar:
-  1. mude a versão em **todos** os repos;
-  2. reinicie o kamal-proxy **uma única vez, manualmente**, de qualquer um dos repos,
-     com `bin/kamal proxy reboot`, sabendo que isso afeta **todas** as apps do servidor
-     por alguns segundos;
-  3. faça o deploy das apps.
+- Para atualizar: só em todas as apps de uma vez, seguindo `~/Projects/vps_patterns/upgrade-kamal.md`
+  (o reinício do kamal-proxy é feito lá, uma única vez, nunca a partir deste repo).
 - Os scripts deste repo nunca rodam `kamal proxy reboot` nem `kamal proxy boot_config`.
   Configurações globais do proxy não ficam aqui.
 
