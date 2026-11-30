@@ -12,6 +12,9 @@ image: diegopolido/redmine # => ghcr.io/diegopolido/redmine
 # below through the YAML alias).
 x-vps-ip: &vps_ip "<<IP_DA_VPS>>"
 
+ssh:
+  user: deploy # docker group on the VPS; root has no SSH access
+
 servers:
   web:
     hosts:

@@ -69,7 +69,7 @@ sobre MySQL 8.0, em `/home/deploy/www/redmine/redmine-5.0-stable`. Não é preci
    sed -i 's/<<IP_DA_VPS>>/203.0.113.10/' config/deploy.yml
    git commit -am "Set VPS IP" && git push
    ```
-6. **Conferir o acesso SSH** como `root` com a sua chave (`ssh root@IP true`). Se o
+6. **Conferir o acesso SSH** como `deploy` com a sua chave (`ssh deploy@IP docker ps`). Se o
    kamal-proxy ainda não existir no servidor, o `kamal setup` sobe um com a configuração
    padrão.
 7. **Primeiro deploy.** Faz o build e o push da imagem, sobe o Postgres (`db`) e sobe a app
