@@ -242,7 +242,7 @@ guarda o formato da major antiga. Faça como numa mudança de servidor:
 
 ## Política de versão do Kamal
 
-- O Kamal está fixado em `Gemfile.local` (`~> 2.12.0`, grupo `development`, fora da imagem).
+- O Kamal está fixado em `Gemfile.local` (`~> 2.13.0`, grupo `development`, fora da imagem).
 - **Todas as apps do servidor precisam usar a mesma versão**, porque compartilham um único
   kamal-proxy.
 - Para atualizar: só em todas as apps de uma vez, seguindo `~/Projects/vps_patterns/upgrade-kamal.md`
