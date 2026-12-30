@@ -8,5 +8,5 @@ gem "puma"
 group :development do
   # Deploy tooling. The version MUST match every other app on the same server,
   # because they all share one kamal-proxy. See DEPLOY.md, "Kamal version policy".
-  gem "kamal", "~> 2.12.0", require: false
+  gem "kamal", "~> 2.13.0", require: false
 end
